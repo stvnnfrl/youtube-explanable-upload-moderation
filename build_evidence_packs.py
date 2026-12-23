@@ -57,7 +57,7 @@ def probe(path):
 
 def find_clip(clips_dir, clip_id):
     for p in sorted(clips_dir.iterdir()):
-        if p.is_file() and p.stem_lower() == clip_id.lower() and p.suffix.lower() in VIDEO_EXTS:
+        if p.is_file() and p.stem.lower() == clip_id.lower() and p.suffix.lower() in VIDEO_EXTS:
             return p
 
     return None
