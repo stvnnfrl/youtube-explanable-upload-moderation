@@ -17,6 +17,9 @@ docs/
   moderation_policy_v1.0.md                   generated policy document
 tests/test_engine.py
 evaluate.py                                   engine vs. reviewer labels
+build_evidence_packs.py                       frames + transcript per clip
+clips/                                        the 12 picked videos, named CLIP-001.mp4 ... (you add these)
+evidence/                                     generated output, one folder per clip_id
 ```
 
 ## Quick start
@@ -35,6 +38,21 @@ from moderation import Signals, decide
 d = decide(Signals(real_harm=True, context_given=True, harm_start=71, harm_end=73))
 d.decision, d.age_restricted, d.rule_ids   # ('restrict', True, ['VIO-02'])
 ```
+
+## Evidence packs
+
+Needs `ffmpeg` and `ffprobe` on PATH and `pip install faster-whisper`. Put the 12 clips in `clips/`, named by
+clip_id (`CLIP-001.mp4`, ...), then:
+
+```bash
+python build_evidence_packs.py --clips-dir clips --out evidence
+```
+
+Each clip gets `evidence/<clip_id>/` with `<clip_id>_0.jpg`, `<clip_id>_1.jpg`, ... (one frame per second from 0)
+and `<clip_id>_transcript.json` (each line with `start` and `end` in seconds). The run ends with a summary of
+frame and transcript-line counts per clip and says plainly if any clip failed (missing file, no audio, no speech,
+FFmpeg or Whisper error). Exit code is 1 if any clip failed. Duration or harm-window mismatches against the CSV
+are warnings only. Whether a clip actually shows what its reviewer note describes is not checked.
 
 ## Policy at a glance
 
