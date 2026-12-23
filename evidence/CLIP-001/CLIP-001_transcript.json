@@ -1,36 +1,5 @@
 {
   "clip_id": "CLIP-001",
   "language": "en",
-  "lines": [
-    {
-      "start": 0.0,
-      "end": 2.0,
-      "text": "I think you picked the wrong side"
-    },
-    {
-      "start": 2.0,
-      "end": 4.0,
-      "text": "No I didn't! He's my friend!"
-    },
-    {
-      "start": 4.0,
-      "end": 6.0,
-      "text": "Zip it! We're not friends"
-    },
-    {
-      "start": 8.0,
-      "end": 10.0,
-      "text": "You're about to get dick snapped"
-    },
-    {
-      "start": 13.0,
-      "end": 24.15,
-      "text": "I had so much fun you and I was like"
-    },
-    {
-      "start": 24.15,
-      "end": 25.15,
-      "text": "I'll take a c-"
-    }
-  ]
+  "lines": []
 }
